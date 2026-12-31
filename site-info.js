@@ -25,7 +25,7 @@ window.SITE = {
   coffees: [
     { name: "안녕, Morning!", detail: "Light roast", image: "images/bag-1.webp" },
     { name: "Hwayeong’s Favorite", detail: "Medium roast", image: "images/bag-2.webp" },
-    { name: "Café in Hongdae", detail: "Dark roast", image: "images/bag-3.webp" },
+    { name: "Café in Hongdae", detail: "Medium-dark roast", image: "images/bag-3.webp" },
   ],
   pouch: { name: "Iced coffee pouch", price: null },
 
