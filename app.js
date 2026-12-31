@@ -224,4 +224,68 @@
       }), { threshold: 0.6 }).observe(box);
     }
   });
+
+  // Where to find us: the next pop-up on the calendar link, and the booking button
+  $('peek').textContent = next ? 'Next: ' + MONTHS[Number(next.date.slice(5, 7)) - 1] + ' ' + Number(next.date.slice(8)) : 'Dates coming soon!';
+  if (S.socials.Instagram) {
+    const book = document.querySelector('.book');
+    book.querySelector('a').href = S.socials.Instagram;
+    book.hidden = false;
+  }
+
+  // The cup icon shakes each time its section comes into view, or on hover
+  const seenOnScreen = (el, run, amount) => {
+    if (window.IntersectionObserver) new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) run(); }), { threshold: amount }).observe(el);
+  };
+  const cup = document.querySelector('.pouch .icon');
+  const shake = () => cup.classList.add('shake');
+  cup.addEventListener('animationend', () => cup.classList.remove('shake'));
+  $('pouch').addEventListener('mouseenter', shake);
+  seenOnScreen(cup, shake, 1);
+
+  // The bike: wheels roll and the umbrella turns on hover, on tap, and briefly when it comes into view
+  const bike = document.querySelector('.find > svg');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const wheels = [...bike.querySelectorAll('.wheel')].map((el) => ({ el, at: el.dataset.at, size: el.dataset.at === '260 597' ? 1 : 2 }));
+    const canopy = bike.querySelector('.canopy');
+    const ribs = bike.querySelector('.ribs');
+    const n = (v) => v.toFixed(1);
+    let roll = 0, turn = 0, speed = 0, hover = false, until = 0, last = 0, frame = 0;
+    const draw = () => {
+      wheels.forEach((w) => w.el.setAttribute('transform', 'rotate(' + n(roll * w.size) + ' ' + w.at + ')'));
+      // Twelve ribs around a circle seen from the side; only the front ones show.
+      const xs = [];
+      for (let k = 0; k < 12; k++) {
+        const a = (15 + k * 30 + turn) * Math.PI / 180;
+        if (Math.sin(a) > 0) xs.push(798.5 + 278 * Math.cos(a));
+      }
+      xs.sort((a, b) => b - a);
+      let edge = 'M520 132C600 105 740 60 793 32C850 58 1000 108 1077 128V152', x = 1077;
+      [...xs, 520].forEach((to) => {
+        const wide = x - to, dip = 17 * Math.min(1, wide / 70);
+        edge += 'C' + n(x - wide * .27) + ' ' + n(152 + dip) + ' ' + n(to + wide * .27) + ' ' + n(152 + dip) + ' ' + n(to) + ' 152';
+        x = to;
+      });
+      canopy.setAttribute('d', edge + 'Z');
+      ribs.setAttribute('d', xs.map((to) => 'M793 32C' + n(793 + (to - 793) * .5) + ' 67 ' + n(793 + (to - 793) * .88) + ' 110 ' + n(to) + ' 152').join(''));
+    };
+    const step = (t) => {
+      const dt = Math.min(.05, (t - last) / 1000);
+      last = t;
+      const going = hover || t < until;
+      speed += ((going ? 1 : 0) - speed) * Math.min(1, dt * 3);
+      roll = (roll + 110 * speed * dt) % 360;
+      turn = (turn + 40 * speed * dt) % 30;
+      draw();
+      frame = going || speed > .01 ? requestAnimationFrame(step) : 0;
+    };
+    const go = (ms) => {
+      until = Math.max(until, performance.now() + ms);
+      if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+    };
+    bike.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; go(0); } });
+    bike.addEventListener('pointerleave', () => { hover = false; });
+    bike.addEventListener('click', () => go(3500));
+    seenOnScreen(bike, () => go(2500), 0.6);
+  }
 }
