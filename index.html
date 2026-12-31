@@ -54,8 +54,8 @@
 <section class="wrap" id="coffee">
 <div class="center"><svg class="icon" aria-hidden="true" viewBox="0 0 64 64"><g transform="rotate(32 24 35)"><ellipse cx="24" cy="35" rx="12.500" ry="18"></ellipse><path d="M24 17C17 25 31 34 24 41C21 45 22 50 24 53"></path></g><g transform="rotate(-28 45 28)"><ellipse cx="45" cy="28" rx="9" ry="13" fill="#F6EBDA"></ellipse><path d="M45 15C40 21 50 27 45 32C43 35 43.500 39 45 41"></path></g></svg><h2>Pick your roast</h2></div>
 <p class="soft center" id="roasted"></p>
-<p class="soft center" id="size"></p>
 <ul class="prices" id="prices"></ul>
+<p class="soft center" id="size"></p>
 <ul class="bags" id="bags"></ul>
 <noscript><p class="center">Please turn on JavaScript to order.</p></noscript>
 </section>
@@ -64,7 +64,9 @@
 <div id="pouch">
 <svg class="icon left" aria-hidden="true" viewBox="0 0 64 64"><path d="M16 18H46L43.500 34L46 56C36 58.500 26 58.500 16 56L18.500 34Z"></path><path d="M16.800 23H45.200"></path><path d="M37 23L43 4.500"></path><path d="M18.300 33C23 30.500 26 35.500 31 33C36 30.500 39 35 43.600 33"></path><path transform="translate(31 45) scale(1.1)" d="M0 5C-3.500 2 -5 .3 -5 -1.800C-5 -4.600 -1.400 -5 0 -2.200C1.400 -5 5 -4.600 5 -1.800C5 .3 3.500 2 0 5Z" fill="#F0BDB6"></path></svg>
 <h2>Iced coffee pouch</h2>
-<p>A little swirl of iced coffee and milk, tucked in a pouch. <span class="keep">Straw in, sip, smile.</span></p>
+<p class="slang"><span lang="ko">얼죽아</span> eol-juk-a</p>
+<p>Korean slang for “iced coffee, even if I freeze to death.” <span class="keep">Yes, even in an Omaha winter.</span></p>
+<p class="soft">Ours comes swirled with milk.</p>
 </div>
 <div><img src="images/iced-coffee-pouch.webp" width="801" height="1557" loading="lazy" alt="A hand holding a clear Dear Seoul pouch of iced coffee and milk with a black straw"></div>
 </section>
@@ -136,20 +138,22 @@
 </svg>
 <div>
 <h2>Where to find us</h2>
-<p>Right now, you’ll find us in Omaha, Nebraska <svg class="heart" aria-hidden="true" viewBox="-6 -6 12 12"><path d="M0 5C-3.500 2 -5 .3 -5 -1.800C-5 -4.600 -1.400 -5 0 -2.200C1.400 -5 5 -4.600 5 -1.800C5 .3 3.500 2 0 5Z"></path></svg></p>
-<p>Come say <span lang="ko">안녕</span> at our next <span class="keep">pop-up.</span><br><a class="peek" href="#calendar">Peek at the calendar<span id="peek"></span></a></p>
-<div class="book"><button class="pill line" id="book" type="button" aria-expanded="false" aria-controls="book-drop" hidden>Tap to book us for your next event<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9.5L12 15.500L18 9.500"></path></svg></button>
-<p id="book-dm" hidden><a class="pill line" target="_blank" rel="noopener">Tap to book us for your next event</a><small>Opens our Instagram. Just send us a message.</small></p></div>
+<p>Right now, you’ll find us in <span class="keep">Omaha, Nebraska</span> <svg class="heart" aria-hidden="true" viewBox="-6 -6 12 12"><path d="M0 5C-3.500 2 -5 .3 -5 -1.800C-5 -4.600 -1.400 -5 0 -2.200C1.400 -5 5 -4.600 5 -1.800C5 .3 3.500 2 0 5Z"></path></svg></p>
+<p>Come say <span lang="ko">안녕</span>! Dates are on the <a class="peek" href="#calendar">calendar<span id="peek"></span></a>.</p>
+<div class="book"><button class="pill line" id="book" type="button" aria-expanded="false" aria-controls="book-drop" hidden>Book us for your event<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9.5L12 15.500L18 9.500"></path></svg></button>
+<p id="book-dm" hidden><a class="pill line" target="_blank" rel="noopener">Book us for your event</a><small>Opens our Instagram. Just send us a message.</small></p></div>
 </div>
 <div id="book-drop" inert><form id="book-form" method="post">
-<p>Tell us a little about your event. We’ll email you back with a price, and nothing is booked until you say yes.</p>
 <input type="hidden" name="kind" value="booking">
 <p class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
-<div class="pair"><div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div><div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="b-event">What’s the event?</label><input id="b-event" name="event" placeholder="Wedding, market, office party" required></div><div class="field"><label for="b-date">Date</label><input id="b-date" name="date" type="date" required></div><div class="field"><label for="b-start">Start time (optional)</label><input id="b-start" name="start" type="time"></div><div class="field"><label for="b-place">Where is it?</label><input id="b-place" name="place" placeholder="Venue or address, and city" required></div></div>
-<fieldset><legend>About how many guests?</legend><div class="choices"><label><input type="radio" name="guests" value="Up to 25" checked>Up to 25</label><label><input type="radio" name="guests" value="26 to 50">26 to 50</label><label><input type="radio" name="guests" value="51 to 100">51 to 100</label><label><input type="radio" name="guests" value="More than 100">More than 100</label></div></fieldset>
-<fieldset><legend>How long would you like us there?</legend><div class="choices"><label><input type="radio" name="hours" value="Not sure yet" checked>Not sure yet</label><label><input type="radio" name="hours" value="2 hours">2 hours</label><label><input type="radio" name="hours" value="3 hours">3 hours</label><label><input type="radio" name="hours" value="4 hours or more">4 hours or more</label></div></fieldset>
-<div class="field"><label for="b-note">Anything else? (optional)</label><input id="b-note" name="note" ></div>
-<div><button class="pill" type="submit">Send</button><p id="book-status" role="status"></p></div>
+<div class="pair">
+<div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="b-date">Date</label><input id="b-date" name="date" type="date" required></div>
+<div class="field"><label for="b-guests">About how many people?</label><input id="b-guests" name="guests" inputmode="numeric" required></div>
+<div class="field wide"><label for="b-event">What’s the event, and where?</label><input id="b-event" name="event" placeholder="Birthday party in Omaha" required></div>
+</div>
+<div><button class="pill" type="submit">Send</button><p id="book-status" role="status">We’ll email you back with a price.</p></div>
 </form></div>
 </section>
 

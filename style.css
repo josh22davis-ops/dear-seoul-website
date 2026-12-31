@@ -85,6 +85,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .pouch { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin: var(--gap) 0 calc(-1 * var(--gap)); padding-left: var(--side); }
 .pouch > div:first-child { flex: 1 1 280px; min-width: 0; align-self: center; padding-right: 24px; padding-left: clamp(0px, calc(30vw - 180px), 240px); }
 .pouch p { margin-top: 14px; max-width: 19em; }
+.pouch .slang { font-size: 24px; }
+.slang [lang=ko] { margin-right: 8px; font-size: 44px; line-height: 1.3; font-weight: 500; }
 .pouch .step { justify-content: flex-start; }
 .pouch > div:last-child { flex: 1 1 300px; min-width: 0; display: flex; justify-content: flex-end; height: clamp(560px, 58vw, 790px); overflow: hidden; }
 .pouch img { width: clamp(310px, 34vw, 460px); align-self: flex-start; }
@@ -101,7 +103,9 @@ fieldset { border: 0; }
 .field input { display: block; width: 100%; height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: none; }
 .choices { display: flex; flex-wrap: wrap; column-gap: 32px; margin-top: 4px; }
 .choices label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; cursor: pointer; }
-.choices input { width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+.choices input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--soft); border-radius: 50%; background: none; cursor: pointer; }
+.choices input:checked { background: var(--pink); box-shadow: inset 0 0 0 3px var(--cream); }
+.choices label:has(:checked) { font-weight: 500; }
 .trap { position: absolute; left: -9999px; }
 #status { margin-top: 14px; min-height: 32px; }
 
@@ -121,7 +125,7 @@ fieldset { border: 0; }
 .find { display: flex; flex-wrap: wrap; align-items: center; gap: 40px clamp(40px, 6vw, 96px); }
 .find > div { flex: 1 1 290px; min-width: 0; }
 .find > svg { flex: 1.6 1 320px; min-width: 0; width: 100%; height: auto; }
-.find p { margin-top: 18px; max-width: 17em; }
+.find p { margin-top: 18px; max-width: 21em; }
 #social { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px clamp(36px, 5vw, 64px); margin-top: 34px; }
 #social svg { display: block; width: 46px; height: 46px; fill: var(--ink); }
 #social + p { margin-top: 24px; }
@@ -134,11 +138,11 @@ footer .notice span { display: block; margin-bottom: 4px; font-size: 16px; color
 
 .heart { width: .8em; height: .8em; vertical-align: -.05em; fill: var(--pink); stroke: var(--ink); stroke-width: .7; stroke-linejoin: round; }
 .peek { position: relative; white-space: nowrap; text-underline-offset: 6px; }
-#peek { position: absolute; left: calc(100% + 14px); top: 50%; padding: 7px 16px; border-radius: 999px; background: var(--pink); font-size: 17px; opacity: 0; visibility: hidden; transform: translate(-10px, -50%); transition: opacity .2s, transform .35s var(--bounce), visibility .2s; pointer-events: none; }
-.peek:focus-visible #peek { opacity: 1; visibility: visible; transform: translate(0, -50%); }
-@media (hover: hover) { .peek:hover #peek { opacity: 1; visibility: visible; transform: translate(0, -50%); } }
+#peek { position: absolute; right: -8px; bottom: calc(100% + 4px); padding: 7px 16px; border-radius: 999px; background: var(--pink); font-size: 17px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .35s var(--bounce), visibility .2s; pointer-events: none; }
+.peek:focus-visible #peek { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) { .peek:hover #peek { opacity: 1; visibility: visible; transform: none; } }
 @media (max-width: 1000px), (hover: none) { #peek { display: none; } }
-.find .book { margin-top: 28px; }
+.find .book { margin-top: 34px; }
 .book p { max-width: none; margin: 0; }
 .book .pill svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--bounce); }
 .book [aria-expanded=true] svg { transform: rotate(180deg); }
@@ -148,11 +152,11 @@ footer .notice span { display: block; margin-bottom: 4px; font-size: 16px; color
 .open #book-form { visibility: visible; }
 #book-form p { max-width: 36em; margin: 0; }
 #book-form input::placeholder { color: var(--soft); opacity: .75; }
+.wide { grid-column: 1 / -1; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 40px; }
 #book-form #book-status { margin-top: 14px; min-height: 32px; }
 .book .pill { padding: 0 26px; text-align: center; line-height: 1.3; }
 .book small { display: block; margin-top: 10px; font-size: 16px; text-wrap: balance; color: var(--soft); }
-@media (max-width: 600px) { .book .pill { padding: 0 16px; font-size: 17px; } .book button.pill { gap: 4px; padding: 0 10px 0 14px; font-size: 16.500px; } }
 .keep { white-space: nowrap; }
 .find > svg { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
@@ -171,14 +175,10 @@ footer .notice span { display: block; margin-bottom: 4px; font-size: 16px; color
   .words button.on, .done .cup { transform: none; }
 }
 
-#roasted, #size { margin-top: 8px; }
-.prices { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); max-width: 960px; margin: 32px auto 0; }
-.prices li { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.prices li:first-child { border-right: var(--line); }
-.prices b { font-size: 32px; line-height: 1.3; font-weight: 500; }
-.prices span { color: var(--soft); }
-@media (max-width: 900px) {
-  .prices { grid-template-columns: auto; max-width: 420px; }
-  .prices li, .prices li:first-child { flex-direction: row-reverse; justify-content: space-between; padding: 10px 0; border: 0; border-bottom: var(--line); }
-  .prices b { font-size: 24px; }
-}
+#roasted { margin-top: 8px; }
+#size { margin-top: 22px; text-wrap: balance; }
+.prices { list-style: none; display: flex; justify-content: center; margin: 32px auto 0; }
+.prices li { flex: 0 1 270px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.prices li + li { border-left: var(--line); }
+.prices b { font-size: clamp(40px, 4vw, 52px); line-height: 1.25; font-weight: 500; }
+@media (max-width: 600px) { .prices span { font-size: 18px; } }
