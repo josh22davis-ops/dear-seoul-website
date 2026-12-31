@@ -66,6 +66,7 @@
     return li;
   };
   $('prices').append(tier(S.bagPrice, '1 bag, just once'), ...S.monthly.map((amount, i) => tier(amount, i + 1 + (i ? ' bags' : ' bag') + ' a month')));
+  $('roasted').textContent = S.roastNote;
   $('size').textContent = 'Every bag is ' + S.bagSize + '.';
   const pouch = items[items.length - 1];
   if (typeof pouch.price === 'number') $('pouch').append(make('p', money(pouch.price), { className: 'soft' }));

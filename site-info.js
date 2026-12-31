@@ -10,6 +10,10 @@ window.SITE = {
   // While it is empty, the site says online orders open soon.
   orderAddress: "",
 
+  // The small line under "Pick your roast".
+  // Change it if you stop roasting after each order.
+  roastNote: "Roasted by us in Omaha, fresh for your order.",
+
   // Prices are numbers, such as 20. Use null to show no price.
   bagSize: "12 oz",
   bagPrice: 20,

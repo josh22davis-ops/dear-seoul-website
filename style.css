@@ -136,7 +136,7 @@ footer .notice { max-width: 44em; margin: 56px auto 0; font-size: 16px; text-wra
   .words button.on, .done .cup { transform: none; }
 }
 
-#size { margin-top: 8px; }
+#roasted, #size { margin-top: 8px; }
 .prices { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); max-width: 960px; margin: 32px auto 0; }
 .prices li { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .prices li:first-child { border-right: var(--line); }
