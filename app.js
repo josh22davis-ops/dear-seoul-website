@@ -189,9 +189,9 @@
     playing.currentTime = 0;
     return playing.play();
   };
-  document.querySelectorAll('.say').forEach((box) => {
+  document.querySelectorAll('.say').forEach((box, order) => {
     const sounds = [...box.querySelectorAll('.words button')];
-    const hint = box.querySelector('.hint');
+    const hint = $('say-hint');
     const recording = S.recordings[box.dataset.phrase];
     // A quick next tap interrupts a clip, which is not a problem to report.
     const quiet = (e) => { if (e.name !== 'AbortError') hint.textContent = 'The sound didn’t load. Read along instead.'; };
@@ -223,7 +223,7 @@
       new IntersectionObserver((list, watch) => list.forEach((e) => {
         if (!e.isIntersecting) return;
         watch.disconnect();
-        if (!seen) play();
+        setTimeout(() => { if (!seen) play(); }, order * 1700);
       }), { threshold: 0.6 }).observe(box);
     }
   });

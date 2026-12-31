@@ -56,23 +56,25 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .sign svg { width: 25px; height: 23px; vertical-align: -2px; }
 .hero .pill { margin-top: 34px; }
 
-.say > div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(32px, 3vw, 44px) 0; border-top: var(--line); border-bottom: var(--line); }
-.cup { width: 76px; height: auto; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--bounce); }
+.lessons { text-align: center; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 52px clamp(56px, 8vw, 120px); }
+.say { display: flex; flex-direction: column; align-items: center; }
+.cup { width: 88px; height: auto; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--bounce); }
 .cup .coffee { fill: var(--coffee); stroke: none; transform: translateY(calc((1 - var(--full, 0)) * 34px)); transition: transform .6s cubic-bezier(.2, .8, .3, 1); }
 .cup .treat { opacity: 0; transition: opacity .4s; }
 .done .cup { transform: scale(1.08); }
 .done .treat { opacity: 1; }
-.words { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(10px, 1.6vw, 22px); margin-top: 14px; }
-.words > div { display: flex; gap: clamp(0px, .6vw, 8px); }
-.words button { display: flex; flex-direction: column; align-items: center; min-width: clamp(64px, 6vw, 76px); padding: 6px 0 8px; border: 0; border-radius: 16px; background: var(--cream); transition: transform .4s var(--bounce), background .25s; }
+.words { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(0px, 1.2vw, 16px); margin-top: 16px; }
+.words > div { display: flex; }
+.words button { display: flex; flex-direction: column; align-items: center; min-width: clamp(64px, 7.2vw, 96px); padding: 8px 0 12px; border: 0; border-radius: 16px; background: var(--cream); transition: transform .4s var(--bounce), background .25s; }
 .words button.on { background: var(--pink); transform: translateY(-6px); }
-.words [lang=ko] { font-size: clamp(38px, 4vw, 52px); line-height: 1.2; }
-.words small { font-size: 19px; line-height: 1.25; font-weight: 500; }
-.means { margin-top: 10px; font-size: clamp(22px, 2vw, 26px); line-height: 1.25; }
+.words [lang=ko] { font-size: clamp(50px, 5.8vw, 78px); line-height: 1.2; }
+.words small { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.25; font-weight: 500; }
+.means { margin-top: 12px; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.25; }
 .means b { font-weight: 500; }
 .say .pill { margin-top: 16px; min-height: 48px; padding: 0 22px; font-size: 18px; }
 .say .pill svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hint { margin-top: 10px; font-size: 18px; color: var(--soft); }
+.hint { margin-top: 32px; font-size: 18px; color: var(--soft); }
 
 .bags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 64px 24px; margin-top: clamp(40px, 4.4vw, 60px); }
 .bags li { text-align: center; }
@@ -82,7 +84,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .step button, .months button { width: 44px; height: 44px; padding: 0; border: var(--line); border-radius: 999px; background: none; font-size: 20px; }
 .step output { min-width: 40px; text-align: center; font-size: 23px; font-weight: 500; }
 
-.pouch { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin: var(--gap) 0 calc(-1 * var(--gap)); padding-left: var(--side); }
+.pouch { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin: var(--gap) 0 0; padding-left: var(--side); border-bottom: var(--line); }
 .pouch > div:first-child { flex: 1 1 280px; min-width: 0; align-self: center; padding-right: 24px; padding-left: clamp(0px, calc(30vw - 180px), 240px); }
 .pouch p { margin-top: 14px; max-width: 19em; }
 .pouch .slang { font-size: 24px; }
