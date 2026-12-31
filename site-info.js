@@ -40,7 +40,7 @@ window.SITE = {
   // Paste the full web address of each page. An empty one stays hidden.
   socials: {
     Instagram: "https://www.instagram.com/dearseoulcoffee/",
-    TikTok: "",
+    TikTok: "https://www.tiktok.com/@dearseoulcoffee",
     Facebook: "",
   },
 

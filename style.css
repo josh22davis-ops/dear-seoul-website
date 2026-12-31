@@ -128,7 +128,8 @@ fieldset { border: 0; }
 
 footer { padding: calc(var(--gap) * 1.15) var(--side) 56px; text-align: center; color: var(--soft); }
 footer [lang=ko] { font-size: 44px; line-height: 1.3; color: var(--ink); }
-footer .notice { max-width: 44em; margin: 56px auto 0; font-size: 16px; text-wrap: balance; }
+footer .notice { max-width: 44em; margin: 48px auto 0; font-size: 14px; text-wrap: balance; }
+@media (max-width: 600px) { footer .notice { font-size: 12px; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
