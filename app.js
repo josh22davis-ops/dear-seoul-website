@@ -212,8 +212,9 @@
     const noVoice = () => { hint.textContent = 'No Korean voice on this device. Read along instead.'; };
     box.querySelector('.hear').onclick = () => {
       play();
-      if (recording) new Audio(recording).play().catch(noVoice);
-      else if (!speak(box.dataset.text)) noVoice();
+      const useDevice = () => { if (!speak(box.dataset.text)) noVoice(); };
+      if (recording) new Audio(recording).play().catch(useDevice);
+      else useDevice();
     };
     if (window.IntersectionObserver) {
       new IntersectionObserver((list, watch) => list.forEach((e) => {

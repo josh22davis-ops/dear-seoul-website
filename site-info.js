@@ -46,5 +46,5 @@ window.SITE = {
 
   // Optional recordings of the Korean phrases, such as "audio/han-mogeum.mp3".
   // Without one, "Hear it" uses the visitor's own device voice.
-  recordings: { a: "", b: "" },
+  recordings: { a: "audio/han-mogeum.mp3", b: "audio/keopi-juseyo.mp3" },
 };
