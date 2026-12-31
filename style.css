@@ -89,7 +89,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .pouch .slang { font-size: 24px; }
 .slang [lang=ko] { margin-right: 8px; font-size: 44px; line-height: 1.3; font-weight: 500; }
 .pouch .step { justify-content: flex-start; }
-.pouch > div:last-child { flex: none; width: var(--pic); height: calc(var(--pic) * 1.607); overflow: hidden; }
+.pouch > div:last-child { flex: none; align-self: flex-end; width: var(--pic); height: calc(var(--pic) * 1.607); overflow: hidden; }
 .pouch img { width: 100%; }
 @media (max-width: 719px) { .pouch { flex-direction: column; } .pouch > div:first-child { flex: none; align-self: stretch; padding-bottom: 0; } .pouch > div:last-child { align-self: center; } }
 
