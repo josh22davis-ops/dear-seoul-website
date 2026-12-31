@@ -56,9 +56,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .sign svg { width: 25px; height: 23px; vertical-align: -2px; }
 .hero .pill { margin-top: 34px; }
 
-.lessons { text-align: center; }
-.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 52px clamp(56px, 8vw, 120px); }
-.say { display: flex; flex-direction: column; align-items: center; }
+.say > div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(32px, 3vw, 44px) 0; border-top: var(--line); border-bottom: var(--line); }
 .cup { width: 88px; height: auto; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--bounce); }
 .cup .coffee { fill: var(--coffee); stroke: none; transform: translateY(calc((1 - var(--full, 0)) * 34px)); transition: transform .6s cubic-bezier(.2, .8, .3, 1); }
 .cup .treat { opacity: 0; transition: opacity .4s; }
@@ -74,7 +72,8 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .means b { font-weight: 500; }
 .say .pill { margin-top: 16px; min-height: 48px; padding: 0 22px; font-size: 18px; }
 .say .pill svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hint { margin-top: 32px; font-size: 18px; color: var(--soft); }
+.hint:not(:empty) { margin-top: 12px; }
+.hint { font-size: 18px; color: var(--soft); }
 
 .bags { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 64px 24px; margin-top: clamp(40px, 4.4vw, 60px); }
 .bags li { text-align: center; }
@@ -84,7 +83,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .step button, .months button { width: 44px; height: 44px; padding: 0; border: var(--line); border-radius: 999px; background: none; font-size: 20px; }
 .step output { min-width: 40px; text-align: center; font-size: 23px; font-weight: 500; }
 
-.pouch { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin: var(--gap) 0 0; padding-left: var(--side); border-bottom: var(--line); }
+.pouch { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin: var(--gap) 0 calc(-1 * var(--gap)); padding-left: var(--side); }
 .pouch > div:first-child { flex: 1 1 280px; min-width: 0; align-self: center; padding-right: 24px; padding-left: clamp(0px, calc(30vw - 180px), 240px); }
 .pouch p { margin-top: 14px; max-width: 19em; }
 .pouch .slang { font-size: 24px; }
