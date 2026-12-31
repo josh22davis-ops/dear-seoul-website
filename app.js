@@ -179,21 +179,22 @@
   if (S.live && !links) $('follow').remove();
 
   // Korean phrases: tap a sound, or hear the whole thing
-  const speak = (text) => {
-    const synth = window.speechSynthesis;
-    const voice = synth && synth.getVoices().find((v) => v.lang.toLowerCase().startsWith('ko'));
-    if (!voice) return false;
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.voice = voice; u.lang = 'ko-KR'; u.rate = 0.75;
-    synth.speak(u);
-    return true;
+  // Plays one clip at a time, so quick taps don't talk over each other
+  const clips = {};
+  let playing = null;
+  const playClip = (src, volume) => {
+    if (playing) playing.pause();
+    playing = clips[src] || (clips[src] = new Audio(src));
+    playing.volume = volume || 1; // evens out clips recorded louder than the rest
+    playing.currentTime = 0;
+    return playing.play();
   };
-  if (window.speechSynthesis) speechSynthesis.getVoices();
   document.querySelectorAll('.say').forEach((box) => {
     const sounds = [...box.querySelectorAll('.words button')];
     const hint = box.querySelector('.hint');
     const recording = S.recordings[box.dataset.phrase];
+    // A quick next tap interrupts a clip, which is not a problem to report.
+    const quiet = (e) => { if (e.name !== 'AbortError') hint.textContent = 'The sound didn’t load. Read along instead.'; };
     let full = 0;
     let seen = false;
     let timers = [];
@@ -213,17 +214,11 @@
         stop(); seen = true;
         full = full >= sounds.length ? 1 : full + 1;
         show(i);
-        speak(b.dataset.ko);
-        timers.push(setTimeout(() => show(-1), 700));
+        playClip(b.dataset.sound, Number(b.dataset.volume)).catch(quiet);
+        timers.push(setTimeout(() => show(-1), 1100));
       };
     });
-    const noVoice = () => { hint.textContent = 'No Korean voice on this device. Read along instead.'; };
-    box.querySelector('.hear').onclick = () => {
-      play();
-      const useDevice = () => { if (!speak(box.dataset.text)) noVoice(); };
-      if (recording) new Audio(recording).play().catch(useDevice);
-      else useDevice();
-    };
+    box.querySelector('.hear').onclick = () => { play(); playClip(recording).catch(quiet); };
     if (window.IntersectionObserver) {
       new IntersectionObserver((list, watch) => list.forEach((e) => {
         if (!e.isIntersecting) return;
