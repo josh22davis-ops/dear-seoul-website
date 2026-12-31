@@ -100,23 +100,30 @@
     if (!/^https:\/\//.test(S.orderAddress)) { status.textContent = 'Online orders open soon.'; return; }
     form.elements.order.value = chosen().map((i) => i.count + ' x ' + i.name).join(', ');
     form.elements.total.value = total() === null ? 'To confirm' : money(total()) + (monthly() ? ' a month' : '');
-    const button = form.querySelector('[type=submit]');
-    button.disabled = true;
-    status.textContent = 'Sending…';
-    try {
-      const reply = await fetch(S.orderAddress, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(new FormData(form)) });
-      const answer = await reply.json();
-      if (!reply.ok || answer.ok === false) throw new Error(reply.status);
-      form.reset();
+    send(form, S.orderAddress, status, 'Thank you! We got your order. We’ll email you to confirm it and arrange payment.', () => {
       items.forEach((i) => { i.count = 0; });
       drawAddress();
       drawOrder();
-      status.textContent = 'Thank you! We got your order. We’ll email you to confirm it and arrange payment.';
+    });
+  });
+
+  // Sends a form to the Google Sheet and says how it went
+  async function send(from, address, status, thanks, after) {
+    const button = from.querySelector('[type=submit]');
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const reply = await fetch(address, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(new FormData(from)) });
+      const answer = await reply.json();
+      if (!reply.ok || answer.ok === false) throw new Error(reply.status);
+      from.reset();
+      after();
+      status.textContent = thanks;
     } catch {
       status.textContent = 'That didn’t go through. Please try again in a minute.';
     }
     button.disabled = false;
-  });
+  }
 
   // Calendar
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -227,10 +234,24 @@
 
   // Where to find us: the next pop-up on the calendar link, and the booking button
   $('peek').textContent = next ? 'Next: ' + MONTHS[Number(next.date.slice(5, 7)) - 1] + ' ' + Number(next.date.slice(8)) : 'Dates coming soon!';
-  if (S.socials.Instagram) {
-    const book = document.querySelector('.book');
-    book.querySelector('a').href = S.socials.Instagram;
+  if (!S.live || /^https:\/\//.test(S.bookAddress)) {
+    const book = $('book'), drop = $('book-drop'), ask = $('book-form');
     book.hidden = false;
+    $('b-date').min = today;
+    book.onclick = () => {
+      const open = drop.classList.toggle('open');
+      drop.inert = !open;
+      book.setAttribute('aria-expanded', open);
+    };
+    ask.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = $('book-status');
+      if (!S.live) { status.textContent = 'This is a preview, so nothing was sent.'; return; }
+      send(ask, S.bookAddress, status, 'Thank you! We got it. We’ll email you soon.', () => {});
+    });
+  } else if (S.socials.Instagram) {
+    $('book-dm').querySelector('a').href = S.socials.Instagram;
+    $('book-dm').hidden = false;
   }
 
   // The cup icon shakes each time its section comes into view, or on hover

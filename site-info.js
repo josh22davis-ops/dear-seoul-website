@@ -10,6 +10,10 @@ window.SITE = {
   // While it is empty, the site says online orders open soon.
   orderAddress: "",
 
+  // Where "book us" requests are sent: the same web address from the sheet setup.
+  // While it is empty, the button opens Instagram instead of the form.
+  bookAddress: "",
+
   // The small line under "Pick your roast".
   // Change it if you stop roasting after each order.
   roastNote: "Roasted by us in Omaha, fresh for your order.",

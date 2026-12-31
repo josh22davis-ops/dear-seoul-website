@@ -138,8 +138,19 @@
 <h2>Where to find us</h2>
 <p>Right now, you’ll find us in Omaha, Nebraska <svg class="heart" aria-hidden="true" viewBox="-6 -6 12 12"><path d="M0 5C-3.500 2 -5 .3 -5 -1.800C-5 -4.600 -1.400 -5 0 -2.200C1.400 -5 5 -4.600 5 -1.800C5 .3 3.500 2 0 5Z"></path></svg></p>
 <p>Come say <span lang="ko">안녕</span> at our next <span class="keep">pop-up.</span><br><a class="peek" href="#calendar">Peek at the calendar<span id="peek"></span></a></p>
-<p class="book" hidden><a class="pill line" target="_blank" rel="noopener">Tap to book us for your next event</a><small>Opens our Instagram. Just send us a message.</small></p>
+<div class="book"><button class="pill line" id="book" type="button" aria-expanded="false" aria-controls="book-drop" hidden>Tap to book us for your next event<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9.5L12 15.500L18 9.500"></path></svg></button>
+<p id="book-dm" hidden><a class="pill line" target="_blank" rel="noopener">Tap to book us for your next event</a><small>Opens our Instagram. Just send us a message.</small></p></div>
 </div>
+<div id="book-drop" inert><form id="book-form" method="post">
+<p>Tell us a little about your event. We’ll email you back with a price, and nothing is booked until you say yes.</p>
+<input type="hidden" name="kind" value="booking">
+<p class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+<div class="pair"><div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div><div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="b-event">What’s the event?</label><input id="b-event" name="event" placeholder="Wedding, market, office party" required></div><div class="field"><label for="b-date">Date</label><input id="b-date" name="date" type="date" required></div><div class="field"><label for="b-start">Start time (optional)</label><input id="b-start" name="start" type="time"></div><div class="field"><label for="b-place">Where is it?</label><input id="b-place" name="place" placeholder="Venue or address, and city" required></div></div>
+<fieldset><legend>About how many guests?</legend><div class="choices"><label><input type="radio" name="guests" value="Up to 25" checked>Up to 25</label><label><input type="radio" name="guests" value="26 to 50">26 to 50</label><label><input type="radio" name="guests" value="51 to 100">51 to 100</label><label><input type="radio" name="guests" value="More than 100">More than 100</label></div></fieldset>
+<fieldset><legend>How long would you like us there?</legend><div class="choices"><label><input type="radio" name="hours" value="Not sure yet" checked>Not sure yet</label><label><input type="radio" name="hours" value="2 hours">2 hours</label><label><input type="radio" name="hours" value="3 hours">3 hours</label><label><input type="radio" name="hours" value="4 hours or more">4 hours or more</label></div></fieldset>
+<div class="field"><label for="b-note">Anything else? (optional)</label><input id="b-note" name="note" ></div>
+<div><button class="pill" type="submit">Send</button><p id="book-status" role="status"></p></div>
+</form></div>
 </section>
 
 <section class="wrap center" id="follow">
