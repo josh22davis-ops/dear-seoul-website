@@ -233,27 +233,26 @@
     }
   });
 
-  // Where to find us: the next pop-up on the calendar link, and the booking button
+  // Where to find us: the next pop-up on the calendar link, and the booking form
   $('peek').textContent = next ? 'Next: ' + MONTHS[Number(next.date.slice(5, 7)) - 1] + ' ' + Number(next.date.slice(8)) : 'Dates coming soon!';
-  if (!S.live || /^https:\/\//.test(S.bookAddress)) {
-    const book = $('book'), drop = $('book-drop'), ask = $('book-form');
-    book.hidden = false;
-    $('b-date').min = today;
-    book.onclick = () => {
-      const open = drop.classList.toggle('open');
-      drop.inert = !open;
-      book.setAttribute('aria-expanded', open);
-    };
-    ask.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const status = $('book-status');
-      if (!S.live) { status.textContent = 'This is a preview, so nothing was sent.'; return; }
-      send(ask, S.bookAddress, status, 'Thank you! We got it. We’ll email you soon.', () => {});
-    });
-  } else if (S.socials.Instagram) {
-    $('book-dm').querySelector('a').href = S.socials.Instagram;
-    $('book-dm').hidden = false;
+  const book = $('book'), drop = $('book-drop'), ask = $('book-form');
+  const bookable = /^https:\/\//.test(S.bookAddress);
+  $('b-date').min = today;
+  book.onclick = () => {
+    const open = drop.classList.toggle('open');
+    drop.inert = !open;
+    book.setAttribute('aria-expanded', open);
+  };
+  if (S.live && !bookable) {
+    $('book-soon').hidden = false;
+    ask.querySelector('[type=submit]').disabled = true;
   }
+  ask.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = $('book-status');
+    if (!S.live) { status.textContent = 'This is a preview, so nothing was sent.'; return; }
+    if (bookable) send(ask, S.bookAddress, status, 'Thank you! We got it. We’ll email you soon.', () => {});
+  });
 
   // The cup icon shakes each time its section comes into view, or on hover
   const seenOnScreen = (el, run, amount) => {

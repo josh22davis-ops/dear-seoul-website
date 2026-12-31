@@ -11,10 +11,10 @@ window.SITE = {
   orderAddress: "",
 
   // Where "book us" requests are sent: the same web address from the sheet setup.
-  // While it is empty, the button opens Instagram instead of the form.
+  // While it is empty, the form says bookings open soon and can’t be sent.
   bookAddress: "",
 
-  // The small line under "Pick your roast".
+  // The small line under "Choose your bias".
   // Change it if you stop roasting after each order.
   roastNote: "Roasted by us in Omaha, fresh for your order.",
 
